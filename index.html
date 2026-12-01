@@ -284,10 +284,10 @@ div.link.svc .lt .l1{display:block;margin-right:0;margin-bottom:3px;font-weight:
 
 /* ===== monochrome (2026-12 名刺に合わせて白黒に) ===== */
 body{background:#fff;}
-.hero{background:#0d0d0d;max-width:none;}
+.hero{background:#fff;max-width:none;}
 .hero::before,.hero::after,.flash{display:none;}
-.hero .name,.hero .name-ja,.hero .role,.hero .role b{color:#fff;text-shadow:none;}
-.hero .role{color:#bdbdbd;}
+.hero .name,.hero .name-ja,.hero .role,.hero .role b{color:#0d0d0d;text-shadow:none;}
+.hero .role{color:#6a6a6a;}
 
 .lang{background:rgba(13,13,13,.86);border-color:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);}
 .lang button{color:#cfcfcf;}
@@ -304,6 +304,11 @@ a.link:hover{border-color:#0d0d0d;background:#fff;}
 .sec.dark .l2{color:#a8a8a8;}
 .divider.main{color:#0d0d0d;}
 .foot{letter-spacing:.3em;font-family:"Josefin Sans",sans-serif;font-weight:300;}
+
+.sec.contact a.link{background:#0d0d0d;border-color:#0d0d0d;color:#fff;}
+.sec.contact a.link:hover{background:#262626;border-color:#262626;}
+.sec.contact .l2,.sec.contact .arr{color:#a8a8a8;}
+.sec.contact .ic{border-color:#333;}
 </style>
 </head>
 <body>
@@ -638,7 +643,7 @@ function render(lang){
     var ch = nm[i]===' ' ? '&nbsp;' : nm[i];
     nmHtml += '<span class="ch" style="animation-delay:'+(0.25+i*0.05).toFixed(2)+'s">'+ch+'</span>';
   }
-  hero += '<img class="logo" src="logo-white.png" alt="L\'ECRIN" width="64" height="59">';
+  hero += '<img class="logo" src="logo-black.png" alt="L\'ECRIN" width="64" height="59">';
   hero += '<h1 class="name">'+nmHtml+'</h1>';
   if(d.nameJa) hero += '<div class="name-ja">'+d.nameJa+'</div>';
   hero += '<p class="role">'+d.role+'</p>';
@@ -650,7 +655,8 @@ function render(lang){
   let html = '';
   d.sections.forEach(sec=>{
     var dark = sec.links.every(function(k){return !k.u && !k.copy;});
-    html += '<section class="sec'+(dark?' dark':'')+'"><div class="sec-t">'+sec.t+'</div>';
+    var contact = sec.links.some(function(k){return k.copy;});
+    html += '<section class="sec'+(dark?' dark':'')+(contact?' contact':'')+'"><div class="sec-t">'+sec.t+'</div>';
     sec.links.forEach(k=>{
       if(k.divider){
         var isMain = (k.divider.indexOf('レクラン')>-1 || k.divider.indexOf('LECRIN')>-1 || k.divider.indexOf('IKI')>-1);
