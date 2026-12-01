@@ -319,7 +319,7 @@ a.link:hover{border-color:#0d0d0d;background:#fff;}
 .hero .logo{animation:rise .9s ease .1s forwards,logoFloat 6s ease-in-out 1.2s infinite;}
 @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-6px) rotate(-1.5deg);}}
 .hero-inner{position:relative;}
-.hero-inner::before,.hero-inner::after{content:"✦";position:absolute;font-size:12px;color:#D4AF37;text-shadow:0 0 6px rgba(212,175,55,.7);opacity:0;animation:twinkle 3.2s ease-in-out infinite;}
+.hero-inner::before,.hero-inner::after{content:"✦";position:absolute;font-size:12px;color:#0d0d0d;opacity:0;animation:twinkle 3.2s ease-in-out infinite;}
 .hero-inner::before{top:-6px;left:calc(50% + 40px);animation-delay:1.4s;}
 .hero-inner::after{top:30px;left:calc(50% - 52px);font-size:9px;animation-delay:2.6s;}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0);}50%{opacity:1;transform:scale(1) rotate(90deg);}}
@@ -368,6 +368,21 @@ div.link.svc .lt .l1{font-size:17px;}
 .hero .role .ceo{display:block;margin-top:8px;font-family:"Josefin Sans",sans-serif;font-weight:300;font-size:13px;letter-spacing:.3em;color:#0d0d0d;}
 .lang button{font-size:12.5px;}
 @media(max-width:400px){.lang button{font-size:11.5px;}}
+/* 2026-12-01 帯は塗りつぶしの黒文字 */
+.mqs text{fill:#0d0d0d;stroke:none;}
+/* 2026-12-01 ボタン：ふだんは動かない。触れた時だけ jokeR と同じく黒が左から右へ塗られ、矢印が右へ */
+a.link::after{content:none !important;animation:none !important;}
+a.link{isolation:isolate;transition:color .35s cubic-bezier(.2,.7,.3,1),border-color .25s ease;}
+a.link::before{content:"";position:absolute;inset:0;left:0;top:0;width:auto;height:auto;z-index:-1;opacity:1;
+  background:#0d0d0d;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.2,.7,.3,1);animation:none !important;}
+a.link:hover,a.link:focus-visible,a.link:active{background:#fff;color:#fff;transform:none;box-shadow:none;}
+a.link:hover::before,a.link:focus-visible::before,a.link:active::before{transform:scaleX(1);transform-origin:left;}
+a.link:hover .l2,a.link:hover .desc,a.link:focus-visible .l2,a.link:focus-visible .desc,a.link:active .l2,a.link:active .desc{color:#cfcfcf;}
+a.link .arr{transition:transform .3s cubic-bezier(.2,.7,.3,1),color .3s ease;}
+a.link:hover .arr,a.link:focus-visible .arr,a.link:active .arr{animation:none;transform:translateX(6px);color:#fff;}
+[dir="rtl"] a.link::before{transform-origin:left;}
+[dir="rtl"] a.link:hover::before,[dir="rtl"] a.link:active::before{transform-origin:right;}
+[dir="rtl"] a.link:hover .arr{transform:scaleX(-1) translateX(6px);}
 </style>
 </head>
 <body>
@@ -387,7 +402,7 @@ div.link.svc .lt .l1{font-size:17px;}
 <linearGradient id="mqGrad" x1="0" y1="0" x2="1" y2="0" spreadMethod="repeat">
 <stop offset="0" stop-color="#0d0d0d"/><stop offset=".25" stop-color="#9a9a9a"/><stop offset=".5" stop-color="#0d0d0d"/><stop offset=".75" stop-color="#c4c4c4"/><stop offset="1" stop-color="#0d0d0d"/>
 <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1 0" dur="5s" repeatCount="indefinite"/>
-</linearGradient></defs></svg><div class="track"><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">NAGISA SATO · L'ECRIN · PRODUCE —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">NAGISA SATO · L'ECRIN · PRODUCE —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">NAGISA SATO · L'ECRIN · PRODUCE —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">NAGISA SATO · L'ECRIN · PRODUCE —</text></svg></div></div>
+</linearGradient></defs></svg><div class="track"><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">PRODUCE · CREATE · CONNECT —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">PRODUCE · CREATE · CONNECT —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">PRODUCE · CREATE · CONNECT —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">PRODUCE · CREATE · CONNECT —</text></svg></div></div>
 
 <div class="wrap fade" id="wrap"></div>
 
