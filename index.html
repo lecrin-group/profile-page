@@ -443,6 +443,16 @@ a.link:hover::after,a.link:focus-visible::after,a.link:active::after{animation:b
 @media (prefers-reduced-motion:reduce){a.link:hover::before,a.link:hover::after{animation:none !important;}}
 /* ===== 2026-12-01 夜 スマホ：右から左に流れる上の帯を2倍（40px→80px） ===== */
 @media(max-width:600px){.marquee.mq-top span{font-size:80px !important;-webkit-text-stroke:2px #0d0d0d !important;}}
+/* ===== 2026-12-01 夜 アイコンを小さく（38→30px、事業は44→34px） ===== */
+a.link .ic{width:30px !important;height:30px !important;border-radius:8px !important;font-size:15px !important;}
+a.link .ic svg{width:15px !important;height:15px !important;}
+a.link.biz-link .ic{width:34px !important;height:34px !important;border-radius:9px !important;font-size:16px !important;}
+a.link.biz-link .ic svg{width:17px !important;height:17px !important;}
+/* ===== 2026-12-01 夜 タップしたら 1秒アニメーションを見せてから開く（JS が .tap を付ける） ===== */
+a.link.tap::before{animation:btnFlash .75s cubic-bezier(.3,.6,.3,1) 1 forwards !important;}
+a.link.tap::after{animation:btnRing 1s cubic-bezier(.45,.1,.35,1) 1 forwards !important;}
+a.link.tap .arr{color:#0d0d0d !important;transform:translateX(6px);}
+a.link.tap .ic{transform:translateY(-2px) !important;}
 </style>
 </head>
 <body>
@@ -886,6 +896,31 @@ const initLang = (function(){
   return 'ja';
 })();
 setLang(initLang);
+</script>
+<script>
+/* 2026-12-01 夜 リンクをタップしたら、ボタンのアニメーションを 1秒見せてから開く */
+(function(){
+  var WAIT=1000, busy=false;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a.link[href]');
+    if(!a) return;
+    var url=a.getAttribute('href');
+    if(!url||url.indexOf('javascript:')===0||e.metaKey||e.ctrlKey||e.shiftKey||e.button) return;
+    e.preventDefault();
+    if(busy) return; busy=true;
+    a.classList.remove('tap'); void a.offsetWidth; a.classList.add('tap');
+    setTimeout(function(){
+      busy=false;
+      a.classList.remove('tap');
+      if(/^https?:/i.test(url) && a.target==='_blank'){
+        var w=window.open(url,'_blank');
+        if(w){ try{w.opener=null;}catch(_){} } else { location.href=url; }
+      } else {
+        location.href=url;
+      }
+    },WAIT);
+  },true);
+})();
 </script>
 </body>
 </html>
