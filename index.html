@@ -7,7 +7,7 @@
 <title>Nagisa Sato | Profile</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:wght@300;400;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#ffffff;
@@ -307,11 +307,19 @@ a.link:hover{border-color:#0d0d0d;background:#fff;}
 .marquee.mq-bottom span{font-size:28px;-webkit-text-stroke:1px #0d0d0d;}
 @keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
 .marquee:hover .track{animation-play-state:paused;}
+/* 2026-12-01 帯を jokeR のフッターと同じ形に（色だけ白黒）：Anton の大きな中抜き文字＋線のグラデーションが流れる */
+.marquee{border:0;padding:0;margin:0 0 26px;background:none;}
+.marquee.mq-bottom{margin:36px 0 0;}
+.marquee .track{align-items:center;animation:mq 38s linear infinite;}
+.marquee.mq-bottom .track{animation-direction:reverse;animation-duration:46s;}
+.mq-defs{position:absolute;width:0;height:0;overflow:hidden;}
+.mqs{display:block;flex:none;height:clamp(84px,12.5vw,180px);overflow:visible;margin-right:.2em;}
+.mqs text{font-family:"Anton",sans-serif;font-size:clamp(70px,11vw,160px);letter-spacing:.01em;fill:none;stroke:url(#mqGrad);stroke-width:1.6px;paint-order:stroke;}
 /* logo float + sparkle */
 .hero .logo{animation:rise .9s ease .1s forwards,logoFloat 6s ease-in-out 1.2s infinite;}
 @keyframes logoFloat{0%,100%{transform:translateY(0) rotate(0);}50%{transform:translateY(-6px) rotate(-1.5deg);}}
 .hero-inner{position:relative;}
-.hero-inner::before,.hero-inner::after{content:"✦";position:absolute;font-size:12px;color:#0d0d0d;opacity:0;animation:twinkle 3.2s ease-in-out infinite;}
+.hero-inner::before,.hero-inner::after{content:"✦";position:absolute;font-size:12px;color:#D4AF37;text-shadow:0 0 6px rgba(212,175,55,.7);opacity:0;animation:twinkle 3.2s ease-in-out infinite;}
 .hero-inner::before{top:-6px;left:calc(50% + 40px);animation-delay:1.4s;}
 .hero-inner::after{top:30px;left:calc(50% - 52px);font-size:9px;animation-delay:2.6s;}
 @keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0);}50%{opacity:1;transform:scale(1) rotate(90deg);}}
@@ -354,6 +362,10 @@ div.link.svc .lt .l1{font-size:17px;}
 .note{font-size:12.5px;line-height:1.8;}
 .hero .name-ja{font-size:19px;font-weight:300;}
 .hero .role{font-size:14px;}
+/* 2026-12-01 肩書きを名刺と同じに：会社名（Zen Kaku Gothic New Regular）の下に CEO（Josefin Sans Light・字間広め） */
+.hero .role{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:400;color:#0d0d0d;letter-spacing:.2em;line-height:1.6;}
+.hero .role b{display:block;font-weight:400;font-size:15px;letter-spacing:.2em;color:#0d0d0d;}
+.hero .role .ceo{display:block;margin-top:8px;font-family:"Josefin Sans",sans-serif;font-weight:300;font-size:13px;letter-spacing:.3em;color:#0d0d0d;}
 .lang button{font-size:12.5px;}
 @media(max-width:400px){.lang button{font-size:11.5px;}}
 </style>
@@ -371,11 +383,15 @@ div.link.svc .lt .l1{font-size:17px;}
 </div>
 
 <div class="hero" id="hero"></div>
-<div class="marquee mq-top" aria-hidden="true"><div class="track"><span>NAGISA SATO ✦ L'ECRIN ✦ PRODUCE ✦ CREATE ✦ CONNECT ✦ </span><span>NAGISA SATO ✦ L'ECRIN ✦ PRODUCE ✦ CREATE ✦ CONNECT ✦ </span></div></div>
+<div class="marquee mq-top" aria-hidden="true"><svg class="mq-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="mqGrad" x1="0" y1="0" x2="1" y2="0" spreadMethod="repeat">
+<stop offset="0" stop-color="#0d0d0d"/><stop offset=".25" stop-color="#9a9a9a"/><stop offset=".5" stop-color="#0d0d0d"/><stop offset=".75" stop-color="#c4c4c4"/><stop offset="1" stop-color="#0d0d0d"/>
+<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1 0" dur="5s" repeatCount="indefinite"/>
+</linearGradient></defs></svg><div class="track"><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">NAGISA SATO · L'ECRIN · PRODUCE —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">NAGISA SATO · L'ECRIN · PRODUCE —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">NAGISA SATO · L'ECRIN · PRODUCE —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">NAGISA SATO · L'ECRIN · PRODUCE —</text></svg></div></div>
 
 <div class="wrap fade" id="wrap"></div>
 
-<div class="marquee mq-bottom" aria-hidden="true"><div class="track"><span>L'ECRIN ✦ TOKYO ✦ DUBAI ✦ SEOUL ✦ NAGISA SATO ✦ </span><span>L'ECRIN ✦ TOKYO ✦ DUBAI ✦ SEOUL ✦ NAGISA SATO ✦ </span></div></div>
+<div class="marquee mq-bottom" aria-hidden="true"><div class="track"><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">L'ECRIN · TOKYO · DUBAI · SEOUL —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">L'ECRIN · TOKYO · DUBAI · SEOUL —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">L'ECRIN · TOKYO · DUBAI · SEOUL —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">L'ECRIN · TOKYO · DUBAI · SEOUL —</text></svg></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -434,7 +450,7 @@ const U = {
 const DATA = {
   ja:{
     nameJa:'佐 藤 凪 咲',
-    role:'<b>株式会社レクラン</b> 代表取締役',
+    role:'<b>株式会社レクラン</b><span class="ceo">CEO</span>',
     sections:[
       {t:'Contact',links:[
         {ic:'email',u:U.email,l1:'Email',l2:'info@lecrin.biz'},
@@ -469,7 +485,7 @@ const DATA = {
   },
   en:{
     nameJa:'',
-    role:'CEO, <b>LECRIN Co., Ltd.</b>',
+    role:'<b>LECRIN Co., Ltd.</b><span class="ceo">CEO</span>',
     sections:[
       {t:'Contact',links:[
         {ic:'email',u:U.email,l1:'Email',l2:'info@lecrin.biz'},
@@ -504,7 +520,7 @@ const DATA = {
   },
   ko:{
     nameJa:'',
-    role:'<b>LECRIN Co., Ltd.</b> 대표이사',
+    role:'<b>LECRIN Co., Ltd.</b><span class="ceo">CEO</span>',
     sections:[
       {t:'Contact',links:[
         {ic:'email',u:U.email,l1:'Email',l2:'info@lecrin.biz'},
@@ -539,7 +555,7 @@ const DATA = {
   },
   zh:{
     nameJa:'',
-    role:'<b>LECRIN Co., Ltd.</b> 代表董事',
+    role:'<b>LECRIN Co., Ltd.</b><span class="ceo">CEO</span>',
     sections:[
       {t:'联系方式',links:[
         {ic:'email',u:U.email,l1:'Email',l2:'info@lecrin.biz'},
@@ -574,7 +590,7 @@ const DATA = {
   },
   ar:{
     nameJa:'',
-    role:'الرئيس التنفيذي، <b>LECRIN Co., Ltd.</b>',
+    role:'<b>LECRIN Co., Ltd.</b><span class="ceo">CEO</span>',
     sections:[
       {t:'التواصل',links:[
         {ic:'email',u:U.email,l1:'Email',l2:'info@lecrin.biz'},
@@ -609,7 +625,7 @@ const DATA = {
   },
   ru:{
     nameJa:'',
-    role:'Генеральный директор, <b>LECRIN Co., Ltd.</b>',
+    role:'<b>LECRIN Co., Ltd.</b><span class="ceo">CEO</span>',
     sections:[
       {t:'Контакты',links:[
         {ic:'email',u:U.email,l1:'Email',l2:'info@lecrin.biz'},
@@ -644,7 +660,7 @@ const DATA = {
   },
   es:{
     nameJa:'',
-    role:'CEO, <b>LECRIN Co., Ltd.</b>',
+    role:'<b>LECRIN Co., Ltd.</b><span class="ceo">CEO</span>',
     sections:[
       {t:'Contacto',links:[
         {ic:'email',u:U.email,l1:'Email',l2:'info@lecrin.biz'},
@@ -790,6 +806,10 @@ const initLang = (function(){
   return 'ja';
 })();
 setLang(initLang);
+</script>
+<script>
+(function(){function fitMarq(){document.querySelectorAll(".mqs").forEach(function(svg){var t=svg.querySelector("text");if(!t)return;try{var w=t.getComputedTextLength();if(w>0)svg.setAttribute("width",Math.ceil(w+8));}catch(e){}});}
+fitMarq();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitMarq);window.addEventListener("resize",fitMarq);})();
 </script>
 </body>
 </html>
