@@ -383,6 +383,37 @@ a.link:hover .arr,a.link:focus-visible .arr,a.link:active .arr{animation:none;tr
 [dir="rtl"] a.link::before{transform-origin:left;}
 [dir="rtl"] a.link:hover::before,[dir="rtl"] a.link:active::before{transform-origin:right;}
 [dir="rtl"] a.link:hover .arr{transform:scaleX(-1) translateX(6px);}
+/* ===== 2026-12-01 スマホのレイアウト直し ===== */
+/* 言語の切り替え：画面に浮かせず、ページのいちばん上に細い1行で置く */
+.lang{position:static !important;max-width:none !important;margin:0 auto;padding:18px 16px 0 !important;background:none !important;border:0 !important;box-shadow:none !important;
+  -webkit-backdrop-filter:none !important;backdrop-filter:none !important;display:flex;flex-wrap:wrap;justify-content:center !important;gap:2px 4px !important;}
+.lang button{font-family:"Josefin Sans","Zen Kaku Gothic New",sans-serif !important;font-size:11.5px !important;font-weight:400 !important;letter-spacing:.06em !important;
+  color:#8a8a8a !important;background:none !important;border-radius:0 !important;padding:4px 7px 5px !important;position:relative;transition:color .25s ease;}
+.lang button::after{content:"";position:absolute;left:7px;right:7px;bottom:1px;height:1px;background:#0d0d0d;transform:scaleX(0);transition:transform .35s cubic-bezier(.2,.7,.3,1);}
+.lang button.on{color:#0d0d0d !important;background:none !important;}
+.lang button.on::after,.lang button:hover::after{transform:scaleX(1);}
+.lang button:hover{color:#0d0d0d !important;}
+[dir="rtl"] .lang{left:auto !important;right:auto !important;}
+@media(max-width:420px){.lang{gap:0 !important;padding:16px 6px 0 !important;}.lang button{font-size:10.5px !important;letter-spacing:0 !important;padding:4px 5px 5px !important;}.lang button::after{left:5px;right:5px;}}
+/* ヘッダー：上の大きなすき間をなくす */
+.hero{aspect-ratio:auto !important;min-height:0 !important;padding:30px 0 34px !important;}
+@media(max-width:400px){.hero{padding:22px 0 28px !important;}}
+/* 流れる帯：ふつうの文字で作り直し（iPhone で切れない・重ならない） */
+.marquee{overflow:hidden;margin:0 0 30px;padding:2px 0;}
+.marquee .track{display:flex;width:max-content;align-items:center;animation:mq 38s linear infinite;}
+.marquee span{flex:none;white-space:nowrap;font-family:"Anton",sans-serif !important;font-weight:400 !important;font-size:clamp(46px,9vw,120px) !important;line-height:1.08 !important;
+  letter-spacing:.01em !important;color:#0d0d0d !important;-webkit-text-stroke:0 !important;padding:0 !important;}
+.marquee.mq-bottom{margin:44px 0 0;}
+.marquee.mq-bottom .track{animation-direction:reverse;animation-duration:46s;}
+/* ボタン：黒く塗らない。触れた時だけ下に細い線が走り、矢印が進み、アイコンが少し浮く */
+a.link::before{background:#0d0d0d !important;top:auto !important;bottom:0 !important;height:1.5px !important;left:16px !important;right:16px !important;transform:scaleX(0);transform-origin:right;}
+a.link:hover,a.link:focus-visible,a.link:active{background:#fff !important;color:var(--ink) !important;border-color:#0d0d0d !important;}
+a.link:hover::before,a.link:focus-visible::before,a.link:active::before{transform:scaleX(1);transform-origin:left;}
+a.link:hover .l2,a.link:hover .desc,a.link:focus-visible .l2,a.link:focus-visible .desc,a.link:active .l2,a.link:active .desc{color:var(--sub) !important;}
+a.link:hover .arr,a.link:focus-visible .arr,a.link:active .arr{color:#0d0d0d !important;transform:translateX(6px);}
+a.link .ic{transition:transform .35s cubic-bezier(.2,.7,.3,1);}
+a.link:hover .ic,a.link:active .ic{transform:translateY(-2px) !important;}
+a.link{-webkit-tap-highlight-color:transparent;}
 </style>
 </head>
 <body>
@@ -398,15 +429,11 @@ a.link:hover .arr,a.link:focus-visible .arr,a.link:active .arr{animation:none;tr
 </div>
 
 <div class="hero" id="hero"></div>
-<div class="marquee mq-top" aria-hidden="true"><svg class="mq-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
-<linearGradient id="mqGrad" x1="0" y1="0" x2="1" y2="0" spreadMethod="repeat">
-<stop offset="0" stop-color="#0d0d0d"/><stop offset=".25" stop-color="#9a9a9a"/><stop offset=".5" stop-color="#0d0d0d"/><stop offset=".75" stop-color="#c4c4c4"/><stop offset="1" stop-color="#0d0d0d"/>
-<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1 0" dur="5s" repeatCount="indefinite"/>
-</linearGradient></defs></svg><div class="track"><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">PRODUCE · CREATE · CONNECT —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">PRODUCE · CREATE · CONNECT —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">PRODUCE · CREATE · CONNECT —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">PRODUCE · CREATE · CONNECT —</text></svg></div></div>
+<div class="marquee mq-top" aria-hidden="true"><div class="track"><span>PRODUCE · CREATE · CONNECT —&nbsp;</span><span>PRODUCE · CREATE · CONNECT —&nbsp;</span><span>PRODUCE · CREATE · CONNECT —&nbsp;</span><span>PRODUCE · CREATE · CONNECT —&nbsp;</span></div></div>
 
 <div class="wrap fade" id="wrap"></div>
 
-<div class="marquee mq-bottom" aria-hidden="true"><div class="track"><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">L'ECRIN · TOKYO · DUBAI · SEOUL —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">L'ECRIN · TOKYO · DUBAI · SEOUL —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">L'ECRIN · TOKYO · DUBAI · SEOUL —</text></svg><svg class="mqs" height="1" width="1"><text x="2" y="50%" dominant-baseline="central">L'ECRIN · TOKYO · DUBAI · SEOUL —</text></svg></div></div>
+<div class="marquee mq-bottom" aria-hidden="true"><div class="track"><span>L'ECRIN · TOKYO · DUBAI · SEOUL —&nbsp;</span><span>L'ECRIN · TOKYO · DUBAI · SEOUL —&nbsp;</span><span>L'ECRIN · TOKYO · DUBAI · SEOUL —&nbsp;</span><span>L'ECRIN · TOKYO · DUBAI · SEOUL —&nbsp;</span></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -830,10 +857,6 @@ const initLang = (function(){
   return 'ja';
 })();
 setLang(initLang);
-</script>
-<script>
-(function(){function fitMarq(){document.querySelectorAll(".mqs").forEach(function(svg){var t=svg.querySelector("text");if(!t)return;try{var w=t.getComputedTextLength();if(w>0)svg.setAttribute("width",Math.ceil(w+8));}catch(e){}});}
-fitMarq();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitMarq);window.addEventListener("resize",fitMarq);})();
 </script>
 </body>
 </html>
