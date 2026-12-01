@@ -441,6 +441,8 @@ a.link::after{content:"" !important;position:absolute;inset:0;border-radius:inhe
 a.link:hover::after,a.link:focus-visible::after,a.link:active::after{animation:btnRing 1s cubic-bezier(.45,.1,.35,1) 1 forwards !important;}
 @keyframes btnRing{0%{--ring:0deg;opacity:1;}88%{opacity:1;}100%{--ring:360deg;opacity:0;}}
 @media (prefers-reduced-motion:reduce){a.link:hover::before,a.link:hover::after{animation:none !important;}}
+/* ===== 2026-12-01 夜 スマホ：右から左に流れる上の帯を2倍（40px→80px） ===== */
+@media(max-width:600px){.marquee.mq-top span{font-size:80px !important;-webkit-text-stroke:2px #0d0d0d !important;}}
 </style>
 </head>
 <body>
