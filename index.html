@@ -425,6 +425,22 @@ a.link{-webkit-tap-highlight-color:transparent;}
 .lt .l2,.link.svc .l2{font-size:14px !important;color:#555 !important;font-weight:400 !important;font-family:"Zen Kaku Gothic New",sans-serif !important;}
 .lt .desc,.lt.biz .desc{font-size:13px !important;color:#555 !important;font-weight:400 !important;}
 a.link:hover .l2,a.link:hover .desc,a.link:active .l2,a.link:active .desc,a.link:focus-visible .l2,a.link:focus-visible .desc{color:#555 !important;}
+/* ===== 2026-12-01 ボタン：触れた時だけ フラッシュ＋枠を光が一周 ===== */
+@property --ring{syntax:'<angle>';inherits:false;initial-value:0deg;}
+a.link{overflow:hidden !important;}
+/* フラッシュ：斜めの光が左から右へ一回横切る */
+a.link::before{content:"" !important;top:0 !important;bottom:0 !important;height:auto !important;left:-70% !important;right:auto !important;width:60% !important;
+  background:linear-gradient(105deg,transparent 0%,rgba(0,0,0,.10) 50%,transparent 100%) !important;transform:skewX(-18deg) !important;
+  opacity:0;z-index:0 !important;pointer-events:none;translate:0 0;}
+a.link:hover::before,a.link:focus-visible::before,a.link:active::before{animation:btnFlash .75s cubic-bezier(.3,.6,.3,1) 1 forwards !important;}
+@keyframes btnFlash{0%{translate:0 0;opacity:1;}85%{opacity:1;}100%{translate:330% 0;opacity:0;}}
+/* 光が枠を一周 */
+a.link::after{content:"" !important;position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;opacity:0;z-index:1;
+  background:conic-gradient(from var(--ring),transparent 0deg,transparent 250deg,rgba(255,255,255,.25) 290deg,#fff 330deg,#cfcfcf 345deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:none !important;}
+a.link:hover::after,a.link:focus-visible::after,a.link:active::after{animation:btnRing 1s cubic-bezier(.45,.1,.35,1) 1 forwards !important;}
+@keyframes btnRing{0%{--ring:0deg;opacity:1;}88%{opacity:1;}100%{--ring:360deg;opacity:0;}}
+@media (prefers-reduced-motion:reduce){a.link:hover::before,a.link:hover::after{animation:none !important;}}
 </style>
 </head>
 <body>
