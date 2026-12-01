@@ -414,6 +414,17 @@ a.link:hover .arr,a.link:focus-visible .arr,a.link:active .arr{color:#0d0d0d !im
 a.link .ic{transition:transform .35s cubic-bezier(.2,.7,.3,1);}
 a.link:hover .ic,a.link:active .ic{transform:translateY(-2px) !important;}
 a.link{-webkit-tap-highlight-color:transparent;}
+/* ===== 2026-12-01 夕方 ナギサの直し ===== */
+/* 名前と会社名を名刺と同じ「ZEN角ゴシックNEW 細め」にそろえる */
+.hero .name-ja,.hero .role b{font-family:"Zen Kaku Gothic New",sans-serif !important;font-weight:300 !important;color:#0d0d0d !important;}
+.hero .role b{letter-spacing:.25em !important;}
+/* 流れる帯：Josefin Sans の中抜き文字（中は白、外側だけ黒い線） */
+.marquee span{font-family:"Josefin Sans",sans-serif !important;font-weight:700 !important;font-size:clamp(40px,8vw,108px) !important;line-height:1.15 !important;
+  letter-spacing:.06em !important;color:#fff !important;-webkit-text-stroke:1.2px #0d0d0d !important;}
+/* 説明の文字：大きく・濃く・ふつうの太さ */
+.lt .l2,.link.svc .l2{font-size:14px !important;color:#555 !important;font-weight:400 !important;font-family:"Zen Kaku Gothic New",sans-serif !important;}
+.lt .desc,.lt.biz .desc{font-size:13px !important;color:#555 !important;font-weight:400 !important;}
+a.link:hover .l2,a.link:hover .desc,a.link:active .l2,a.link:active .desc,a.link:focus-visible .l2,a.link:focus-visible .desc{color:#555 !important;}
 </style>
 </head>
 <body>
@@ -429,7 +440,7 @@ a.link{-webkit-tap-highlight-color:transparent;}
 </div>
 
 <div class="hero" id="hero"></div>
-<div class="marquee mq-top" aria-hidden="true"><div class="track"><span>PRODUCE · CREATE · CONNECT —&nbsp;</span><span>PRODUCE · CREATE · CONNECT —&nbsp;</span><span>PRODUCE · CREATE · CONNECT —&nbsp;</span><span>PRODUCE · CREATE · CONNECT —&nbsp;</span></div></div>
+<div class="marquee mq-top" aria-hidden="true"><div class="track"><span>PRODUCE · MEDIA &amp; APPS · LIFESTYLE · GLOBAL —&nbsp;</span><span>PRODUCE · MEDIA &amp; APPS · LIFESTYLE · GLOBAL —&nbsp;</span><span>PRODUCE · MEDIA &amp; APPS · LIFESTYLE · GLOBAL —&nbsp;</span><span>PRODUCE · MEDIA &amp; APPS · LIFESTYLE · GLOBAL —&nbsp;</span></div></div>
 
 <div class="wrap fade" id="wrap"></div>
 
