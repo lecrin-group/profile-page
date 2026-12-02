@@ -1,6 +1,6 @@
 # 引き継ぎ書：Nagisa Sato | Profile
 
-最終更新：2026-12-01
+最終更新：2026-12-02
 
 > **引き継ぎ書は GitHub（lecrin-group/profile-page）の、このファイルだけ（10/25 ナギサ決定）**
 > - 正しいのは GitHub の main にあるこのファイル。手元のフォルダで読むときは、先に `git pull` して最新にしてから読む
@@ -12,6 +12,7 @@
 - **公開リポジトリ**で、GitHub Pages で出している（https://lecrin-group.github.io/profile-page/ ）。このファイルも誰でも見られるので、秘密や個人の情報は書かない
 
 ## これまで
+- 2026-12-02（17回目）Business と Contact をタブで切り替えるようにした（ナギサの指示）。最初は Business。タブはスクロールしても画面の上に貼りつく。選んだタブは言語を変えても残る。Contact を選ぶとアドレスが #contact になり、`…/profile-page/#contact` で開くと最初から Contact が出る（名刺のQRなどで使える）。タブの中では見出し（Business／Contact）は出さない。仕組みは render() の tabs と setTab()、見た目は index.html の</style>直前のブロック
 - 2026-12-01（16回目）並び順を変えた：Business を先に、Contact をいちばん下に（ナギサの指示）。Service の見出しはなくし、事業プロデュース・Web・アプリ開発・Webマーケティングの3つは Business の「株式会社レクラン」の下の先頭に入れた（全7言語）。並べ替えは描画の JS で「コピー用IDがあるセクション＝連絡先」を後ろに回している
 - 2026-12-01（15回目）スマホだけ、フッターの流れる帯（L'ECRIN · TOKYO …）も2倍（40→80px・線 .8px）にして、下に 32px の余白を足した（ナギサの指示）
 - 2026-12-01（14回目）王冠ロゴを大きく（幅 64→92px）、NAGISA SATO との間を約19→約30px に（ナギサの指示・バランスは Claude にまかせ）。PC・スマホ共通

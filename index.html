@@ -459,6 +459,19 @@ a.link.tap .ic{transform:translateY(-2px) !important;}
 .hero .logo{width:92px !important;margin:0 auto 30px !important;}
 /* ===== 2026-12-01 夜 スマホ：フッターの帯も2倍（40px→80px）、線は上と同じ .8px ===== */
 @media(max-width:600px){.marquee.mq-bottom span{font-size:80px !important;-webkit-text-stroke:.8px #0d0d0d !important;}.marquee.mq-bottom{margin-bottom:32px !important;}}
+/* ===== 2026-12-02 Business／Contact をタブで切り替え（上に貼りつく・選んだ方に黒い下線） ===== */
+.tabs{position:sticky;top:0;z-index:20;display:flex;margin:0 0 34px;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid #d9d9d9;}
+.tab{flex:1;appearance:none;background:none;border:0;cursor:pointer;padding:18px 8px 16px;font-family:"Josefin Sans","Zen Kaku Gothic New",sans-serif;font-size:20px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a;position:relative;transition:color .3s;-webkit-tap-highlight-color:transparent;}
+.tab::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2px;background:#0d0d0d;transform:scaleX(0);transition:transform .4s cubic-bezier(.2,.7,.3,1);}
+.tab.on{color:#0d0d0d;}
+.tab.on::after{transform:scaleX(1);}
+.tab:hover{color:#0d0d0d;}
+.tabpane{display:none !important;}
+.tabpane.on{display:block !important;animation:tabIn .45s cubic-bezier(.2,.7,.3,1) both;}
+.tabpane > .sec-t{display:none !important;}
+@keyframes tabIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+@media(max-width:600px){.tab{font-size:18px;padding:16px 6px 14px;}.tabs{margin-bottom:26px;}}
+@media(prefers-reduced-motion:reduce){.tabpane.on{animation:none;}}
 </style>
 </head>
 <body>
@@ -802,10 +815,19 @@ function render(lang){
   let html = '';
   // 2026-12-01 夜：連絡先（コピー用のIDがあるセクション）はいちばん下に。Business を先に
   var isContactSec=function(sec){return sec.links.some(function(k){return k.copy;});};
-  d.sections.filter(function(x){return !isContactSec(x);}).concat(d.sections.filter(isContactSec)).forEach(sec=>{
+  var secs = d.sections.filter(function(x){return !isContactSec(x);}).concat(d.sections.filter(isContactSec));
+  // 2026-12-02：Business と Contact をタブで切り替え（選んだタブは言語を変えても残る）
+  html += '<div class="tabs" role="tablist">';
+  secs.forEach(function(sec){
+    var key = isContactSec(sec) ? 'contact' : 'biz';
+    html += '<button class="tab'+(key===curTab?' on':'')+'" role="tab" aria-selected="'+(key===curTab)+'" data-tab="'+key+'" onclick="setTab(\''+key+'\')">'+sec.t+'</button>';
+  });
+  html += '</div>';
+  secs.forEach(sec=>{
     var dark = sec.links.every(function(k){return !k.u && !k.copy;});
     var contact = sec.links.some(function(k){return k.copy;});
-    html += '<section class="sec'+(dark?' dark':'')+(contact?' contact':'')+'"><div class="sec-t">'+sec.t+'</div>';
+    var key = contact ? 'contact' : 'biz';
+    html += '<section class="sec tabpane'+(dark?' dark':'')+(contact?' contact':'')+(key===curTab?' on':'')+'" role="tabpanel" data-tab="'+key+'"><div class="sec-t">'+sec.t+'</div>';
     sec.links.forEach(k=>{
       if(k.divider){
         var isMain = (k.divider.indexOf('レクラン')>-1 || k.divider.indexOf('LECRIN')>-1 || k.divider.indexOf('IKI')>-1);
@@ -839,6 +861,17 @@ function render(lang){
   wrap.querySelectorAll('.link,.divider,.sec-t').forEach(function(el,i){el.style.setProperty('--i',Math.min(i,24));});
 
   setupReveal();
+}
+
+var curTab = (location.hash==='#contact') ? 'contact' : 'biz';
+function setTab(key){
+  if(key===curTab) return;
+  curTab = key;
+  document.querySelectorAll('.tabs .tab').forEach(function(b){var on=b.dataset.tab===key;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+  document.querySelectorAll('.tabpane').forEach(function(p){p.classList.toggle('on',p.dataset.tab===key);});
+  try{history.replaceState(null,'',key==='contact'?'#contact':location.pathname+location.search);}catch(e){}
+  var t=document.querySelector('.tabs');
+  if(t && t.getBoundingClientRect().top<0) t.scrollIntoView({block:'start'});
 }
 
 function setupReveal(){
